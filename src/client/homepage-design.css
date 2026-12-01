@@ -8,8 +8,8 @@
   /* Scale unit locked to 941:1672 reference geometry above persistent bottom nav */
   --hp-nav-h: 84px;
   --hp-s: 1vw;
-  --hp-s: min(1vw, calc((100vh - var(--hp-nav-h)) / 177));
-  --hp-s: min(1vw, calc((100svh - var(--hp-nav-h)) / 177));
+  --hp-s: min(1vw, calc((100vh - var(--hp-nav-h)) / 179.5));
+  --hp-s: min(1vw, calc((100svh - var(--hp-nav-h)) / 179.5));
 
   position: relative;
   isolation: isolate;
@@ -41,8 +41,8 @@
     max-width: 430px;
     margin-inline: auto;
     --hp-s: 4.3px;
-    --hp-s: min(4.3px, calc((100vh - var(--hp-nav-h)) / 177));
-    --hp-s: min(4.3px, calc((100svh - var(--hp-nav-h)) / 177));
+    --hp-s: min(4.3px, calc((100vh - var(--hp-nav-h)) / 179.5));
+    --hp-s: min(4.3px, calc((100svh - var(--hp-nav-h)) / 179.5));
   }
 }
 
@@ -192,6 +192,80 @@
 .hp-settings-button svg {
   width: calc(5.8 * var(--hp-s));
   height: calc(5.8 * var(--hp-s));
+}
+
+/* 3D Golden Earth Globe positioned beside the Settings button */
+.hp-hero-globe {
+  position: absolute;
+  z-index: 4;
+  left: calc(16.6 * var(--hp-s));
+  top: calc(3.8 * var(--hp-s));
+  width: calc(26.5 * var(--hp-s));
+  height: calc(26.5 * var(--hp-s));
+  pointer-events: none;
+  animation: hp-globe-float 6.4s ease-in-out infinite;
+}
+.hp-globe-aura {
+  position: absolute;
+  inset: -14%;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(255, 204, 58, 0.34) 0%,
+    rgba(225, 134, 8, 0.16) 46%,
+    transparent 74%
+  );
+  filter: blur(calc(1.2 * var(--hp-s)));
+  pointer-events: none;
+}
+.hp-globe-sphere {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 1px solid rgba(255, 218, 102, 0.36);
+  background: radial-gradient(circle at 34% 28%, #261602 0%, #0a0500 58%, #020100 100%);
+  box-shadow:
+    0 0 calc(3.8 * var(--hp-s)) rgba(255, 184, 24, 0.36),
+    inset calc(1.4 * var(--hp-s)) calc(1.2 * var(--hp-s)) calc(3.2 * var(--hp-s)) rgba(255, 224, 120, 0.22),
+    inset calc(-2.8 * var(--hp-s)) calc(-2.8 * var(--hp-s)) calc(5.2 * var(--hp-s)) rgba(0, 0, 0, 0.86);
+}
+.hp-globe-img,
+.hp-globe-fallback-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  border-radius: 50%;
+  mix-blend-mode: lighten;
+}
+.hp-globe-sheen {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 28% 24%, rgba(255, 250, 210, 0.28) 0%, rgba(255, 208, 72, 0.08) 28%, transparent 56%),
+    radial-gradient(circle at 72% 76%, rgba(0, 0, 0, 0.56) 0%, transparent 58%);
+  pointer-events: none;
+}
+.hp-globe-orbits {
+  position: absolute;
+  inset: -16%;
+  width: 132%;
+  height: 132%;
+  overflow: visible;
+  pointer-events: none;
+  filter: drop-shadow(0 0 calc(1.1 * var(--hp-s)) rgba(255, 200, 48, 0.7));
+}
+.hp-globe-orbits-back {
+  z-index: 1;
+  opacity: 0.72;
+}
+.hp-globe-orbits-front {
+  z-index: 3;
+  animation: hp-globe-ring-pulse 4.8s ease-in-out infinite;
 }
 
 /* Profile Card (top right, y: 9.9 -> 29.5) */
@@ -351,8 +425,8 @@
   position: relative;
   z-index: 3;
   margin-top: calc(0.2 * var(--hp-s));
-  margin-inline: calc(2.8 * var(--hp-s));
-  height: calc(46.8 * var(--hp-s));
+  margin-inline: calc(1.7 * var(--hp-s));
+  height: calc(49.2 * var(--hp-s));
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -452,11 +526,11 @@
 }
 
 .hp-balance-top {
-  height: calc(23.6 * var(--hp-s));
+  height: calc(24.8 * var(--hp-s));
   display: flex;
   align-items: center;
   justify-content: flex-end;
-  padding: calc(1.4 * var(--hp-s)) calc(3.8 * var(--hp-s)) calc(1.0 * var(--hp-s)) calc(36.8 * var(--hp-s));
+  padding: calc(1.4 * var(--hp-s)) calc(3.8 * var(--hp-s)) calc(1.0 * var(--hp-s)) calc(37.6 * var(--hp-s));
   direction: ltr;
 }
 
@@ -562,11 +636,11 @@
 
 .hp-progress-block {
   position: relative;
-  height: calc(23.2 * var(--hp-s));
+  height: calc(24.4 * var(--hp-s));
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  padding: calc(2.8 * var(--hp-s)) calc(4.2 * var(--hp-s)) calc(3.0 * var(--hp-s));
+  padding: calc(3.0 * var(--hp-s)) calc(4.2 * var(--hp-s)) calc(3.2 * var(--hp-s));
   border-radius: 0 0 calc(5.0 * var(--hp-s)) calc(5.0 * var(--hp-s));
   background: transparent;
 }
@@ -1165,6 +1239,14 @@
 @keyframes hp-progress-flow {
   0% { left: -45%; }
   100% { left: 135%; }
+}
+@keyframes hp-globe-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(calc(-0.75 * var(--hp-s))); }
+}
+@keyframes hp-globe-ring-pulse {
+  0%, 100% { opacity: 0.84; filter: drop-shadow(0 0 calc(1.0 * var(--hp-s)) rgba(255, 200, 48, 0.65)); }
+  50% { opacity: 1; filter: drop-shadow(0 0 calc(1.7 * var(--hp-s)) rgba(255, 224, 108, 0.92)); }
 }
 
 @media (prefers-reduced-motion: reduce) {

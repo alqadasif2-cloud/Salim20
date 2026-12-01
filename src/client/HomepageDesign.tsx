@@ -303,6 +303,98 @@ function TopGoldenNebula() {
   );
 }
 
+function GlobeFallbackSvg() {
+  return (
+    <svg viewBox="0 0 120 120" className="hp-globe-fallback-svg" aria-hidden="true">
+      <defs>
+        <radialGradient id="hpGlobeSphereGrad" cx="34%" cy="28%" r="72%">
+          <stop offset="0" stopColor="#fff4b8" stopOpacity="0.45" />
+          <stop offset="0.38" stopColor="#ffb71c" stopOpacity="0.28" />
+          <stop offset="0.82" stopColor="#3a2002" stopOpacity="0.92" />
+          <stop offset="1" stopColor="#080400" stopOpacity="0.98" />
+        </radialGradient>
+      </defs>
+      <circle cx="60" cy="60" r="56" fill="url(#hpGlobeSphereGrad)" stroke="#ffd662" strokeWidth="1.4" strokeOpacity="0.72" />
+      <ellipse cx="60" cy="60" rx="34" ry="56" fill="none" stroke="#ffd258" strokeWidth="0.9" strokeOpacity="0.48" />
+      <ellipse cx="60" cy="60" rx="16" ry="56" fill="none" stroke="#ffe48d" strokeWidth="0.8" strokeOpacity="0.38" />
+      <ellipse cx="60" cy="60" rx="56" ry="18" fill="none" stroke="#ffd258" strokeWidth="0.9" strokeOpacity="0.48" />
+      <path d="M12 40 Q 60 52 108 40" fill="none" stroke="#ffe48d" strokeWidth="0.8" strokeOpacity="0.36" />
+      <path d="M12 80 Q 60 68 108 80" fill="none" stroke="#ffe48d" strokeWidth="0.8" strokeOpacity="0.36" />
+    </svg>
+  );
+}
+
+function GoldenGlobe3D({ failed, onError }: { failed: boolean; onError: () => void }) {
+  return (
+    <div className="hp-hero-globe" aria-hidden="true">
+      <span className="hp-globe-aura" />
+      <svg className="hp-globe-orbits hp-globe-orbits-back" viewBox="0 0 160 160" aria-hidden="true">
+        <defs>
+          <linearGradient id="hpGlobeRingBack" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stopColor="#ffcf4f" stopOpacity="0.12" />
+            <stop offset="0.5" stopColor="#ffe58e" stopOpacity="0.55" />
+            <stop offset="1" stopColor="#d98700" stopOpacity="0.14" />
+          </linearGradient>
+        </defs>
+        <ellipse
+          cx="80"
+          cy="80"
+          rx="72"
+          ry="24"
+          transform="rotate(-22 80 80)"
+          fill="none"
+          stroke="url(#hpGlobeRingBack)"
+          strokeWidth="1.2"
+        />
+      </svg>
+
+      <div className="hp-globe-sphere">
+        {!failed ? (
+          <img
+            src="/assets/hero-globe-3d.png"
+            alt=""
+            className="hp-globe-img"
+            referrerPolicy="no-referrer"
+            onError={onError}
+          />
+        ) : (
+          <GlobeFallbackSvg />
+        )}
+        <span className="hp-globe-sheen" />
+      </div>
+
+      <svg className="hp-globe-orbits hp-globe-orbits-front" viewBox="0 0 160 160" aria-hidden="true">
+        <defs>
+          <linearGradient id="hpGlobeRingFront" x1="0" y1="0" x2="1" y2="0.4">
+            <stop offset="0" stopColor="#ffa914" stopOpacity="0.06" />
+            <stop offset="0.32" stopColor="#ffe798" stopOpacity="0.85" />
+            <stop offset="0.55" stopColor="#fff9d6" stopOpacity="0.98" />
+            <stop offset="0.78" stopColor="#ffc12e" stopOpacity="0.7" />
+            <stop offset="1" stopColor="#8a4b00" stopOpacity="0.06" />
+          </linearGradient>
+        </defs>
+        <path
+          d="M 13 94 A 72 24 -22 0 0 147 66"
+          fill="none"
+          stroke="url(#hpGlobeRingFront)"
+          strokeWidth="1.65"
+          strokeLinecap="round"
+        />
+        <path
+          d="M 16 58 A 68 20 18 0 0 144 102"
+          fill="none"
+          stroke="url(#hpGlobeRingFront)"
+          strokeWidth="1.15"
+          strokeLinecap="round"
+          opacity="0.72"
+        />
+        <circle cx="118" cy="108" r="2.2" fill="#fff7c8" />
+        <circle cx="38" cy="48" r="1.7" fill="#ffd966" />
+      </svg>
+    </div>
+  );
+}
+
 function CoinsStackSvg() {
   const stackLevels = [132, 117, 102, 87, 72, 57];
   const tickAngles = [-36, -26, -16, -6, 4, 14, 24, 34];
@@ -674,6 +766,7 @@ export default function HomepageDesign({
   );
   const [avatarFailed, setAvatarFailed] = useState(false);
   const [coinsImgFailed, setCoinsImgFailed] = useState(false);
+  const [globeImgFailed, setGlobeImgFailed] = useState(false);
 
   useEffect(() => {
     const onVisibility = () => setPageVisible(document.visibilityState === "visible");
@@ -713,6 +806,7 @@ export default function HomepageDesign({
 
       <header className="hp-hero">
         <TopGoldenNebula />
+        <GoldenGlobe3D failed={globeImgFailed} onError={() => setGlobeImgFailed(true)} />
         <button
           type="button"
           className="hp-settings-button"
